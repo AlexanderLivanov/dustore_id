@@ -1,4 +1,9 @@
 {
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
     "require": {
         "phpmailer/phpmailer": "^7.5",
         "web-auth/webauthn-lib": "^5.4"
