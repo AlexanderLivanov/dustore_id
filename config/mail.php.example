@@ -1,0 +1,11 @@
+<?php
+
+return [
+    'host' => 'smtp.example.com',
+    'port' => 587,
+    'username' => 'MAIL_USERNAME',
+    'password' => 'CHANGE_ME',
+    'encryption' => 'tls',
+    'from_email' => 'noreply@example.com',
+    'from_name' => 'DUSTORE ID',
+];

@@ -1,0 +1,12 @@
+<?php
+
+return [
+    'issuer' => 'https://id.dustore.ru',
+    'private_key' => file_get_contents(__DIR__ . '/../storage/keys/private.pem'),
+    'public_key' => file_get_contents(__DIR__ . '/../storage/keys/public.pem'),
+    'key_id' => 'CHANGE_ME',
+    'authorization_code_ttl' => 600,
+    'access_token_ttl' => 3600,
+    'refresh_token_ttl' => 2592000,
+    'legacy_migration_client_id' => 'CHANGE_ME',
+];

@@ -1,0 +1,6 @@
+<?php
+
+return [
+    'verification_url' => 'https://example.com/verification',
+    'secret' => 'CHANGE_ME',
+];
