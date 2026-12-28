@@ -1,0 +1,15 @@
+**/vendor/
+/vendor/
+
+/config/database.php
+/config/legacy.php
+/config/mail.php
+/config/oauth.php
+/config/webauthn.php
+
+/storage/keys/*
+!/storage/keys/.gitkeep
+
+.env
+.env.*
+!.env.example

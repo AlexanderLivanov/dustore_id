@@ -1,0 +1,357 @@
+@font-face {
+    font-family: "PixelizerBold";
+    src: url("/assets/fonts/PixelizerBold.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --bg: #100713;
+    --bg-soft: #190b1d;
+    --surface: #211027;
+    --surface-raised: #2a1432;
+    --surface-hover: #35183e;
+    --border: #49234d;
+    --border-strong: #693064;
+    --text: #f7edf7;
+    --muted: #b9a6bc;
+    --accent: #c32178;
+    --accent-hover: #df318e;
+    --accent-deep: #74155d;
+    --success: #65c995;
+    --danger: #f0788b;
+    --radius: 14px;
+    --radius-small: 9px;
+    --shadow: 0 18px 55px rgb(0 0 0 / 28%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+    background: var(--bg);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgb(116 21 93 / 24%), transparent 48%),
+        linear-gradient(145deg, #100713 0%, #16091b 55%, #0d0611 100%);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+body:has(.account-layout),
+body:has(.security-layout) {
+    align-items: flex-start;
+}
+
+main {
+    width: min(100%, 460px);
+    padding: 36px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgb(42 20 50 / 96%), rgb(25 11 29 / 98%));
+    box-shadow: var(--shadow);
+}
+
+main:has(#passkey-list) {
+    width: min(100%, 720px);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 8px;
+    color: var(--text);
+    font-family: "PixelizerBold", Inter, sans-serif;
+    font-size: clamp(27px, 5vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+}
+
+h2 {
+    margin-bottom: 10px;
+    font-size: 23px;
+    line-height: 1.3;
+}
+
+h3 {
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+main>p:first-of-type {
+    margin-bottom: 28px;
+    color: var(--muted);
+}
+
+form {
+    display: grid;
+    gap: 18px;
+}
+
+form>div {
+    display: grid;
+    gap: 7px;
+}
+
+label {
+    color: #e7d8e9;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+    outline: none;
+    color: var(--text);
+    background: #140a19;
+    font: inherit;
+    transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #806d84;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--accent);
+    background: #190c20;
+    box-shadow: 0 0 0 3px rgb(195 33 120 / 17%);
+}
+
+input[type="hidden"] {
+    display: none;
+}
+
+button,
+.button,
+a.button {
+    min-height: 44px;
+    padding: 10px 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+    color: #fff;
+    background: var(--accent);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 140ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+button:hover,
+.button:hover,
+a.button:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 6px 20px rgb(195 33 120 / 22%);
+}
+
+button:active,
+.button:active,
+a.button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgb(223 49 142 / 45%);
+    outline-offset: 3px;
+}
+
+form button[type="submit"] {
+    width: 100%;
+    margin-top: 4px;
+}
+
+#login-passkey {
+    width: 100%;
+    margin-top: 16px;
+    border-color: var(--border-strong);
+    color: #f4dff0;
+    background: linear-gradient(135deg, #3b1740, #29112f);
+}
+
+#login-passkey:hover {
+    border-color: var(--accent);
+    background: #421747;
+}
+
+#add-passkey {
+    margin-top: 16px;
+}
+
+hr {
+    height: 1px;
+    margin: 24px 0 8px;
+    border: 0;
+    background: var(--border);
+}
+
+a {
+    color: #ef79b8;
+    text-decoration: none;
+    transition: color 140ms ease;
+}
+
+a:hover {
+    color: #ffacd2;
+    text-decoration: underline;
+}
+
+#passkey-message {
+    min-height: 24px;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#passkey-list {
+    display: grid;
+    gap: 10px;
+}
+
+#passkey-list>div {
+    min-width: 0;
+    padding: 15px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgb(16 7 19 / 55%);
+}
+
+#passkey-list strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#passkey-list p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#passkey-list button {
+    min-height: 36px;
+    margin-left: auto;
+    padding: 7px 12px;
+    flex: 0 0 auto;
+    border-color: rgb(240 120 139 / 35%);
+    color: #ff9eaa;
+    background: rgb(240 120 139 / 9%);
+    font-size: 13px;
+}
+
+#passkey-list button:hover {
+    border-color: var(--danger);
+    background: rgb(240 120 139 / 17%);
+}
+
+main>p:last-child {
+    margin-bottom: 0;
+}
+
+.account-layout,
+.security-layout {
+    width: min(100%, 760px);
+    margin: 0 auto;
+}
+
+section {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: rgb(16 7 19 / 35%);
+}
+
+small,
+.muted {
+    color: var(--muted);
+}
+
+.error,
+.message-error {
+    color: var(--danger);
+}
+
+.success,
+.message-success {
+    color: var(--success);
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 16px 12px;
+        align-items: flex-start;
+    }
+
+    main,
+    main:has(#passkey-list) {
+        margin: auto 0;
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    #passkey-list>div {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    #passkey-list button {
+        margin-left: 0;
+    }
+
+    section {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
